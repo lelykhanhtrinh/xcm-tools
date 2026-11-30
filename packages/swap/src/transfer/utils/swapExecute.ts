@@ -73,7 +73,12 @@ export const buildSwapExecuteTx = async <TApi, TRes, TSigner, TCustomChain exten
       amountIn: bigint,
       assetTo?: TAssetInfo,
       slippagePct = minAmountOutSlippage,
-    ) => callDexAmountOut(dex, options, { amount: amountIn, assetTo, slippagePct }),
+    ) =>
+      callDexAmountOut(
+        dex,
+        { ...options, origin: undefined },
+        { amount: amountIn, assetTo, slippagePct },
+      ),
   });
 
   return { tx, amountOut };
